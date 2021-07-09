@@ -43,10 +43,21 @@ RequestHandler - /api
     - All **model interaction** should be wrapped here.
     - Wrapping enables common usage by all derived action controllers.
 - The requested actions controller is resolving the requests params, calling the model and populating the info builder / view params via the generic **AbstractInfoBuilder** interface using defined **InfoBuilderTypes** as data transfer objects. 
-    - All **model interaction calls** and view params population should go here.
+    - All **model interaction calls** and **view params population** should go here.
 - The info builder / view is mapping and formatting the provided data and returning the response body value. 
     - All **display/view-specific logic** like formatting should go here.
 
 ## Info Builders / Views
 
 Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interfaces enables interchangeable info builders on the same action based for example on requested content MIME type. e.g. JsonInfoBuilder, XmlInfoBuilder
+
+# How to
+
+## Add new API route/action
+
+1. Define a new operation at webapi.yaml (e.g. /aircraft/performance)
+2. Create or extend a controller deriving from **AbstractLnmActionsController** (e.g. **Aircraft**ActionsController)
+3. Add method (e.g. **Aircraft**ActionsController::**performance**Action)
+4. Register a new controller at ActionsControllerIndex (qRegisterMetaType)
+5. Start LNM and test the route (e.g. webapi.yaml -> [Swagger Editor](https://editor.swagger.io/))
+6. Implement away...
