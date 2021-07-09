@@ -40,10 +40,11 @@ RequestHandler - /api
 ## MVC
 
 - The LNM model is being exposed to action controllers via their **AbstractLnmActionsController** parent class. 
-    - All data retrieval/manipulation logic should be wrapped here for common usage.
+    - All data **retrieval/manipulation logic** should be wrapped here.
+    - Wrapping enables common usage by all derived action controllers.
 - The requested actions controller is resolving the requests params, calling the model data and populating the info builder / view params via the generic **AbstractInfoBuilder** interface using defined **InfoBuilderTypes** as data transfer objects. 
-    - All model data retrieval/manipulation calls should go here.
+    - All model **data retrieval/manipulation calls** should go here.
 - The info builder / view is mapping and formatting the provided data and returning the response body value. 
-    - All display/view-specific logic like formatting should go here.
+    - All **display/view-specific logic** like formatting should go here.
 
 ## Info Builders / Views
