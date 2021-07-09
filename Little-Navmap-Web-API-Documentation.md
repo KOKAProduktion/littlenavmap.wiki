@@ -1,6 +1,5 @@
 # Structure
 
-
 - src
 
     - web
@@ -20,3 +19,23 @@
         - **InfoBuilderTypes**: _Generic info builder parameter structs_
     - web
         - webapi.yaml: [OpenApi](https://swagger.io/specification/) specification of the Little Navmap Web API
+
+# Concepts
+
+## Request Resolution
+
+```
+URL-Pattern: /<apibasepath>/<controller>/<action>
+```
+Example
+```
+/api/airport/info?ident=eddm
+RequestHandler - /api -> WebApiController - /airport/info -> dynamically invokes matching AirportActionsController::infoAction
+```
+## MVC
+
+- The LNM model is being exposed to action controllers via their **AbstractLnmActionsController** parent class
+- The requested actions controller is resolving the requests params, querying the data from the model and passing it to the view/info builder via the **AbstractInfoBuilder** interface using defined **InfoBuilderTypes** as data transfer objects
+- The view/info builder is mapping and formatting the provided data and returning the response body value
+
+## Info Builders / Views
