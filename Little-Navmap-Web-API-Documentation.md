@@ -34,8 +34,11 @@ RequestHandler - /api -> WebApiController - /airport/info -> dynamically invokes
 ```
 ## MVC
 
-- The LNM model is being exposed to action controllers via their **AbstractLnmActionsController** parent class
-- The requested actions controller is resolving the requests params, querying the data from the model and passing it to the view/info builder via the **AbstractInfoBuilder** interface using defined **InfoBuilderTypes** as data transfer objects
-- The view/info builder is mapping and formatting the provided data and returning the response body value
+- The LNM model is being exposed to action controllers via their **AbstractLnmActionsController** parent class. 
+    - All data retrieval/manipulation logic should be wrapped here for common usage.
+- The requested actions controller is resolving the requests params, calling the model data and populating the info builder / view params via the generic **AbstractInfoBuilder** interface using defined **InfoBuilderTypes** as data transfer objects. 
+    - All model data retrieval/manipulation calls should go here.
+- The info builder / view is mapping and formatting the provided data and returning the response body value. 
+    - All display/view-specific logic like formatting should go here.
 
 ## Info Builders / Views
