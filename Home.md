@@ -1,0 +1,1 @@
+See: https://github.com/albar965/littlenavmap/wiki
