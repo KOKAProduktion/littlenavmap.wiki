@@ -49,4 +49,4 @@ RequestHandler - /api
 
 ## Info Builders / Views
 
-Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interfaces enables interchangeable info builders based for example on requested content MIME type. e.g. JsonInfoBuilder, XmlInfoBuilder
+Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interfaces enables interchangeable info builders on the same action based for example on requested content MIME type. e.g. JsonInfoBuilder, XmlInfoBuilder
