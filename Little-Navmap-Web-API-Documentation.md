@@ -16,7 +16,7 @@
         - **WebApiResponse**: _Generic response object_
     - common
         - **AbstractInfoBuilder**: _Generic interface for LNM-specific views_
-            - **JsonInfoBuilder**: _JSON info builder implementation, using [nlohmann/json](https://github.com/nlohmann/json) library via atools_
+            - **JsonInfoBuilder**: _JSON info builder implementation, including [nlohmann/json](https://github.com/nlohmann/json) library via atools_
             - ...
         - **InfoBuilderTypes**: _Generic info builder parameter structs_
 - web
@@ -40,11 +40,13 @@ RequestHandler - /api
 ## MVC
 
 - The LNM model is being exposed to action controllers via their **AbstractLnmActionsController** parent class. 
-    - All data **retrieval/manipulation logic** should be wrapped here.
+    - All **model interaction** should be wrapped here.
     - Wrapping enables common usage by all derived action controllers.
-- The requested actions controller is resolving the requests params, calling the model data and populating the info builder / view params via the generic **AbstractInfoBuilder** interface using defined **InfoBuilderTypes** as data transfer objects. 
-    - All model **data retrieval/manipulation calls** should go here.
+- The requested actions controller is resolving the requests params, calling the model and populating the info builder / view params via the generic **AbstractInfoBuilder** interface using defined **InfoBuilderTypes** as data transfer objects. 
+    - All **model interaction calls** and view params population should go here.
 - The info builder / view is mapping and formatting the provided data and returning the response body value. 
     - All **display/view-specific logic** like formatting should go here.
 
 ## Info Builders / Views
+
+Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interfaces enables interchangeable info builders based for example on requested content MIME type. e.g. JsonInfoBuilder, XmlInfoBuilder
