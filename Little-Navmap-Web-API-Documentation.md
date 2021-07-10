@@ -41,7 +41,7 @@ RequestHandler - /api
 ```
 ## Dynamic Controller Invocation
 
-Using [Qt's Meta-Object System](https://doc.qt.io/qt-5/metaobjects.html) allows to instance requested controllers and their actions by string. This removes the requirement of explicit action controller class definitions inside the agnostic WebApiController.
+Using [Qt's Meta-Object System](https://doc.qt.io/qt-5/metaobjects.html) allows to instance requested controllers and their actions by string. This removes the need for explicit action controller class definitions inside the agnostic WebApiController.
 
 ## MVC
 
