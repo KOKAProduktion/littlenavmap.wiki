@@ -26,6 +26,8 @@
 
 ## Request Resolution
 
+To avoid manual routing maintenance a naming convention pattern is used to resolve requests to controllers. 
+
 ```
 URL-Pattern: /<apibasepath>/<controller>/<action>
 ```
@@ -37,6 +39,10 @@ RequestHandler - /api
         -> dynamically invokes matching 
            AirportActionsController::infoAction
 ```
+## Dynamic Controller Invocation
+
+Using [Qt's Meta-Object System](https://doc.qt.io/qt-5/metaobjects.html) allows to instance requested controllers and their actions by string. This removes the requirement of explicit action controller class definitions inside the agnostic WebApiController.
+
 ## MVC
 
 - The LNM model is being exposed to action controllers via their **AbstractLnmActionsController** parent class. 
@@ -49,7 +55,7 @@ RequestHandler - /api
 
 ## Info Builders / Views
 
-Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interfaces enables interchangeable info builders on the same action based for example on requested content MIME type. e.g. JsonInfoBuilder, XmlInfoBuilder
+Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interfaces enables interchangeable info builders on the same action based for example on requested content MIME type. e.g. `application/json` => JsonInfoBuilder, `application/xml` => XmlInfoBuilder
 
 # How to
 
