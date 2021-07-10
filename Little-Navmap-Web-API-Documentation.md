@@ -18,7 +18,7 @@
         - **AbstractInfoBuilder**: _Generic interface for LNM-specific views_
             - **JsonInfoBuilder**: _JSON info builder implementation, including [nlohmann/json](https://github.com/nlohmann/json) library via atools_
             - ...
-        - **InfoBuilderTypes**: _Generic info builder parameter structs_
+        - **InfoBuilderTypes**: _Generic info builder parameter interfaces_
 - web
     - webapi.yaml: [OpenApi](https://swagger.io/specification/) specification of the Little Navmap Web API
 
