@@ -67,3 +67,11 @@ Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interface
 4. Register a new controller at ActionsControllerIndex (qRegisterMetaType)
 5. Start LNM and test the route (e.g. webapi.yaml -> [Swagger Editor](https://editor.swagger.io/))
 6. Implement away...
+
+## Test API routes/actions
+
+1. Copy/Paste webapi.yaml contents into the [Swagger Editor](https://editor.swagger.io/)
+2. Select desired action
+3. Click "Try Out" 
+4. Provide required action parameters
+5. Click "Execute"
