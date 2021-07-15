@@ -61,7 +61,7 @@ Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interface
 
 ## Add new API route/action
 
-1. Define a new operation at webapi.yaml (e.g. /aircraft/performance, operationId: aircraftPerformanceAction)
+1. Define a new operation at webapi.yaml (e.g. /aircraft/performance, operationId: **aircraftPerformance**Action)
 2. Create or extend a controller deriving from **AbstractLnmActionsController** (e.g. **Aircraft**ActionsController)
 3. Add method (e.g. **Aircraft**ActionsController::**performance**Action)
 4. Register a new controller at ActionsControllerIndex (qRegisterMetaType)
