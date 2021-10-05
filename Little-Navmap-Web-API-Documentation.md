@@ -71,6 +71,14 @@ Utilizing the generic **AbstractInfoBuilder** and **InfoBuilderTypes** interface
 5. Start LNM and test the route (e.g. webapi.yaml -> [Swagger Editor](https://editor.swagger.io/))
 6. Implement away...
 
+## Compose an info builder response
+
+1. Define a new generic info builder parameter interface at **InfoBuilderTypes**
+2. Add desired response method at **AbstractInfoBuilder** and override it in its child builders (e.g. **JsonInfoBuilder**)
+3. Populate the new **InfoBuilderType** data inside the API actions controller
+4. Implement response method returning the response body
+5. Populate the web API response body by the info builders response method result
+
 ## Test API routes/actions
 
 1. Copy/Paste webapi.yaml contents into the [Swagger Editor](https://editor.swagger.io/)
