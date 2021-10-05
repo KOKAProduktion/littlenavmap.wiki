@@ -11,6 +11,9 @@
         - **AbstractActionsController**: _Base class for invokable action controllers_
             - **AbstractLnmActionsController**: _Base class for LNM-specific action controllers_
                 - **AirportActionsController**: _Airport actions controller implementation_
+                - **MapActionsController**: _Map and map features actions controller implementation_
+                - **SimActionsController**: _Active simulator/simconnect data actions controller implementation_
+                - **UiActionsController**: _LNM UI related actions controller implementation_
                 - ...
         - **WebApiRequest**: _Generic request object_
         - **WebApiResponse**: _Generic response object_
